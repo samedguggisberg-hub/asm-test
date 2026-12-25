@@ -63,7 +63,7 @@ CONVERSION_GOAL = "Book an Appointment"
 ACCENT_COLOR = "#059669"
 STAFF_PIN_SALT = "3a4bada707cafae0"
 STAFF_PIN_HASH = "2a743369b2538ff17301906cac8d13a166489cbaac10bc0a1f91d3310e09dfe8"
-CLIENT_URL = "https://ww.x.com/M_Abdul_Somed"
+CLIENT_URL = ""
 WHITE_LABEL = True
 
 
@@ -354,7 +354,7 @@ def analyze_with_ai(summary_text, user_question, business_notes):
 
 client_link_html = (
     f' &bull; <a href="{html.escape(CLIENT_URL, quote=True)}" target="_blank" '
-    'style="color:#ffffff; text-decoration:underline; font-weight:600;">🌐 Official Page</a>'
+    'style="color:#ffffff; text-decoration:underline; font-weight:600;">🌐 Website</a>'
     if CLIENT_URL
     else ""
 )
