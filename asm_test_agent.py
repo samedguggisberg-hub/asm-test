@@ -69,6 +69,7 @@ ACCENT_COLOR = "#059669"
 STAFF_PIN_SALT = "3a4bada707cafae0"
 STAFF_PIN_HASH = "2a743369b2538ff17301906cac8d13a166489cbaac10bc0a1f91d3310e09dfe8"
 CLIENT_URL = ""
+RECEIPT_PREFIX = ""
 WHITE_LABEL = True
 
 
@@ -322,7 +323,7 @@ def ask_concierge(messages, live_updates):
     system_prompt = (
         f"CRITICAL LANGUAGE INSTRUCTION: {_lang_directive}\n"
         f"You are the friendly, professional AI concierge for {BUSINESS_NAME} ({INDUSTRY}) in {LOCATION}.\n"
-        f"Services, Prices & Hours:\n{SERVICES_INFO}\n\n"
+        f"Offerings, Fees & Operating Hours:\n{SERVICES_INFO}\n\n"
         f"Live Business Updates & FAQs:\n{updates_block}\n\n"
         f"Primary Goal: {CONVERSION_GOAL}. Answer directly using only the prices and details above, "
         "and encourage visitors to use the booking form on the right to lock in their slot.\n"
@@ -641,6 +642,7 @@ with tab_public:
                         customer_phone=formatted_phone,
                         service_summary=details.strip() or CONVERSION_GOAL,
                         appointment_dt=appt_dt,
+                    receipt_prefix=RECEIPT_PREFIX,
                     )
                 except Exception as error:
                     print(f"Confirmation actions failed: {type(error).__name__}")
